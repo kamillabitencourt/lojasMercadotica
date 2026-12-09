@@ -1,0 +1,435 @@
+<style>
+:root{
+  --navy:#2e3192; --navy-deep:#1f2270; --ink:#161a3a; --muted:#5b6083; --line:#e2e4ef;
+  --paper:#f4f5fa; --tint:#eef0fb; --white:#fff; --yellow:#f5e400; --wa:#1a9e50;
+  --shadow:0 1px 2px rgba(22,26,58,.06),0 8px 28px rgba(22,26,58,.07);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.5;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:8px}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+[hidden]{display:none!important}
+
+/* hero + localizador */
+.hero{background:var(--paper);padding:clamp(36px,6vw,80px) 0 clamp(36px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
+.crumbs{font-size:14px;color:var(--muted);margin:0 0 20px}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--navy)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(36px,5.6vw,68px);line-height:1;letter-spacing:-.035em;color:var(--navy);max-width:12ch}
+.lede{margin:20px 0 0;font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:44ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.facts li{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.facts b{color:var(--navy)}
+
+.panel{background:var(--white);border-radius:24px;box-shadow:var(--shadow);padding:clamp(22px,3vw,32px);border:1px solid var(--line)}
+.panel h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.015em}
+.panel .sub{margin:6px 0 20px;color:var(--muted);font-size:15px}
+.locate{width:100%;height:56px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:700;font-size:16.5px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:background .15s}
+.locate:hover{background:var(--navy-deep)}
+.locate svg{width:20px;height:20px}
+.locate[aria-busy="true"]{cursor:progress}
+.locate[aria-busy="true"] svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.privacy{display:flex;gap:8px;margin:10px 2px 0;font-size:13px;color:var(--muted)}
+.privacy svg{margin-top:2px;width:15px;height:15px}
+.status{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-size:14.5px;background:var(--tint);color:var(--ink)}
+.status.warn{background:#fff6e0}
+.or{display:flex;align-items:center;gap:12px;margin:22px 0 16px;font-size:13px;color:var(--muted)}
+.or::before,.or::after{content:"";height:1px;flex:1;background:var(--line)}
+.selects{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;height:50px;padding:0 38px 0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);font-size:15.5px;cursor:pointer}
+.sel select:disabled{color:#a3a7c2;cursor:not-allowed;background:var(--paper)}
+.sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel select:focus{border-color:var(--navy);outline:0}
+.field{display:flex;align-items:center;gap:10px;height:50px;margin-top:10px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px}
+.field:focus-within{border-color:var(--navy)}
+.field svg{color:var(--muted)}
+.field input{flex:1;border:0;outline:0;background:transparent;font-size:15.5px;min-width:0}
+.field input::placeholder{color:#9a9fbb}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero h1{max-width:14ch}}
+@media(max-width:420px){.selects{grid-template-columns:1fr}}
+
+/* resultados */
+.results-wrap{padding:clamp(36px,5vw,56px) 0 72px;scroll-margin-top:8px}
+.results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.res-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.res-head h2{margin:0;font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.025em}
+.res-count{margin:4px 0 0;color:var(--muted);font-size:15px}
+.clear{border:0;background:none;color:var(--navy);font-weight:700;font-size:15px;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.store{scroll-margin-top:90px}
+.card{position:relative;background:var(--white);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#c9cde6}
+.store.is-active .card{border-color:var(--navy);box-shadow:0 0 0 3px rgba(46,49,146,.08)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-city{font-size:13.5px;font-weight:600;color:var(--muted)}
+.dist{font-size:13px;font-weight:700;color:var(--navy);background:var(--tint);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.dist.here{background:var(--navy);color:#fff}
+.card h3{margin:4px 0 0;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.store-hit{all:unset;cursor:pointer}
+.store-hit::after{content:"";position:absolute;inset:0;border-radius:18px}
+.store-hit:focus-visible{outline:3px solid var(--navy);outline-offset:4px;border-radius:6px}
+.addr{margin:8px 0 0;font-size:15px;color:var(--muted);line-height:1.45}
+.addr .cep [itemprop=postalCode]{white-space:nowrap}
+.tel{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-size:15px;font-weight:600;text-decoration:none}
+.tel svg{color:var(--navy);width:16px;height:16px}
+.tel:hover{color:var(--navy)}
+.tel{display:flex;width:fit-content}
+.tel.ig{margin-top:4px;font-weight:500;color:var(--muted)}
+.actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{height:42px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s;border:1.5px solid transparent}
+.btn-go{background:var(--navy);color:#fff;list-style:none}
+.btn-go::-webkit-details-marker{display:none}
+.btn-go:hover{background:var(--navy-deep)}
+.btn-go .ico{fill:currentColor;stroke:none;width:16px;height:16px}
+.btn-go .chev{width:14px;height:14px;transition:transform .15s}
+.go[open] .chev{transform:rotate(180deg)}
+.btn-wa{border-color:#cfe8d8;color:var(--wa);background:var(--white)}
+.btn-wa:hover{background:#f0faf4}
+.btn-wa svg{fill:currentColor;stroke:none}
+.go{position:relative;border:0!important;padding:0!important}
+.go summary::after{display:none}
+.card:has(.go[open]){z-index:10}
+.go-menu{position:absolute;left:0;top:calc(100% + 6px);min-width:210px;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;z-index:5}
+.go-menu a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
+.go-menu a:hover,.go-menu a:focus-visible{background:var(--tint)}
+.go-menu small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.app-dot{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;flex:none}
+.more{width:100%;height:52px;margin-top:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--white);font-weight:700;font-size:15.5px;cursor:pointer}
+.more:hover{border-color:var(--navy);color:var(--navy)}
+.empty{padding:32px;border:1.5px dashed var(--line);border-radius:18px;color:var(--muted);text-align:center}
+.empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.empty a{color:var(--navy);font-weight:700}
+
+.map-col{position:sticky;top:20px}
+.map{height:min(640px,calc(100vh - 80px));border-radius:22px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.map{position:relative}
+.map iframe{position:relative;width:100%;height:100%;border:0;display:block;background:transparent}
+.map-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--muted);font-size:14px}
+.map-ph svg{width:30px;height:30px;color:var(--navy)}
+.map-cap{margin:12px 4px 0;font-size:14px;color:var(--muted)}
+.map-toggle{display:none}
+@media(max-width:900px){
+  .results{grid-template-columns:1fr;gap:0}
+  .map-col{position:static;order:-1;margin-bottom:14px}
+  .map-toggle{display:inline-flex;border-color:var(--line);background:var(--white)}
+  .map{display:none;height:280px;border-radius:16px;margin-top:10px}
+  .map-col.open .map{display:block}
+  .map-cap{display:none}
+}
+
+@media(max-width:520px){
+  .card{padding:16px}
+  .actions{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+  .go summary{width:100%;justify-content:center;padding:0 10px}
+  .btn-wa{justify-content:center;padding:0 10px}
+  .go-menu{right:auto;width:min(260px,calc(100vw - 72px))}
+}
+/* índice de cidades (SEO + navegação) */
+.cities{padding:0 0 clamp(48px,6vw,72px)}
+.cities h2{margin:0 0 6px;font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.02em}
+.cities .sub{margin:0 0 24px;color:var(--muted)}
+.cities-grid{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:28px}
+.cities h3{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--navy)}
+.cities ul{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+.cities-grid > div:not(:first-child) ul{columns:1}
+.cities li{margin:0 0 8px;break-inside:avoid}
+.cities a{text-decoration:none;font-size:15px}
+.cities a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.cities a span{color:var(--muted);font-size:13px}
+@media(max-width:980px){.cities-grid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:820px){.cities-grid{grid-template-columns:1fr 1fr}.cities-grid>div:first-child{grid-column:1/-1}}
+
+/* aviso de localização */
+.ask{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(520px,100% - 24px);background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(22,26,58,.18);padding:18px 18px 18px 20px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;z-index:30}
+.ask-ico{grid-row:span 2;width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--navy);display:grid;place-items:center}
+.ask-ico svg{width:22px;height:22px}
+.ask strong{font-size:16.5px;line-height:1.3}
+.ask p{margin:0;color:var(--muted);font-size:14.5px}
+.ask-btns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.ask-btns button{height:42px;padding:0 18px;border-radius:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:var(--white)}
+.ask-btns .yes{background:var(--navy);border-color:var(--navy);color:#fff}
+@media(prefers-reduced-motion:no-preference){.ask{animation:up .35s cubic-bezier(.2,.7,.2,1)}@keyframes up{from{opacity:0;transform:translate(-50%,16px)}}}
+@media(max-width:520px){.ask-btns button{flex:1}}
+
+{{CSS_ABOUT}}
+.franq{padding:clamp(40px,6vw,64px) 0}
+.franq .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:24px;padding:clamp(28px,4vw,48px)}
+.franq h2{margin:0;font-size:clamp(24px,2.8vw,32px);letter-spacing:-.02em;line-height:1.1}
+.franq p{margin:8px 0 0;opacity:.82}
+.franq a{height:52px;padding:0 26px;border-radius:14px;background:#fff;color:var(--navy);font-weight:800;text-decoration:none;display:inline-flex;align-items:center}
+{{MT_CSS}}
+.wa-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;box-shadow:0 8px 24px rgba(46,49,146,.22);z-index:20}
+.wa-float svg{width:28px;height:28px;fill:currentColor;stroke:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+{{MT_HEADER}}
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <nav class="crumbs" aria-label="Você está em"><a href="https://www.mercadotica.com/">Página inicial</a> / <span aria-current="page">Nossas lojas</span></nav>
+        <h1>Encontre a Mercadótica mais perto de você</h1>
+        <p class="lede">Veja o endereço, trace a rota no GPS e fale com a loja pelo WhatsApp antes de sair de casa.</p>
+        <ul class="facts">
+          <li><b>{{N}}</b> lojas</li><li><b>{{NC}}</b> cidades</li><li><b>{{NE}}</b> estados</li><li>Desde <b>1991</b></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="search" aria-labelledby="panel-h">
+        <h2 id="panel-h">Qual loja fica mais perto?</h2>
+        <p class="sub">Use sua localização ou escolha a cidade.</p>
+        <button class="locate" id="locate" type="button">{{I_LOC}}<span>Usar minha localização</span></button>
+        <p class="privacy">{{I_LOCK}}Usamos sua localização só para calcular a distância. Nada fica salvo.</p>
+        <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+        <div class="or">ou escolha</div>
+        <div class="selects">
+          <label class="sel"><span class="sr">Estado</span>
+            <select id="uf"><option value="">Estado</option>{{UF_OPTS}}</select></label>
+          <label class="sel"><span class="sr">Cidade</span>
+            <select id="city" disabled><option value="">Cidade</option></select></label>
+        </div>
+        <label class="field">{{I_SEARCH}}<span class="sr">Buscar por bairro, rua ou CEP</span>
+          <input id="q" type="search" placeholder="Bairro, rua ou CEP" autocomplete="off" enterkeyhint="search"></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="results-wrap" id="lojas" aria-labelledby="res-title">
+    <div class="wrap results">
+      <div>
+        <div class="res-head">
+          <div>
+            <h2 id="res-title">Todas as lojas</h2>
+            <p class="res-count" id="count" aria-live="polite"></p>
+          </div>
+          <button class="clear" id="clear" type="button" hidden>Ver todas as lojas</button>
+        </div>
+        <ul class="list" id="list">{{CARDS}}
+        </ul>
+        <button class="more" id="more" type="button" hidden></button>
+        <div class="empty" id="empty" hidden>
+          <strong>Nenhuma loja encontrada</strong>
+          Confira o bairro ou o CEP, ou <a href="{{WA_GERAL}}" target="_blank" rel="noopener">pergunte no WhatsApp</a> qual loja fica mais perto de você.
+        </div>
+      </div>
+
+      <aside class="map-col" id="mapcol" aria-label="Mapa">
+        <button class="btn map-toggle" id="maptoggle" type="button" aria-expanded="false" aria-controls="map">{{I_PIN}}Ver no mapa</button>
+        <div class="map" id="map">
+          <div class="map-ph" aria-hidden="true">{{I_PIN}}<span>Carregando mapa…</span></div>
+          <iframe id="mapframe" title="Mapa da loja" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="map-cap" id="mapcap">Toque em uma loja para ver no mapa.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="cities" aria-labelledby="cid-h">
+    <div class="wrap">
+      <h2 id="cid-h">Mercadótica em todas as cidades</h2>
+      <p class="sub">Escolha uma cidade para ver as lojas.</p>
+      <div class="cities-grid">{{CITY_INDEX}}
+      </div>
+    </div>
+  </section>
+
+{{ABOUT}}
+  <section class="franq" aria-labelledby="franq-h">
+    <div class="wrap">
+      <div>
+        <h2 id="franq-h">Leve a Mercadótica para a sua cidade</h2>
+        <p>A primeira franquia de ótica da Bahia tem lugar para novas unidades.</p>
+      </div>
+      <a href="https://franquia.mercadotica.com/">Quero ser franqueado</a>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+
+<div class="ask" id="ask" role="dialog" aria-labelledby="ask-t" aria-describedby="ask-d" hidden>
+  <span class="ask-ico">{{I_LOC}}</span>
+  <strong id="ask-t">Ver a loja mais perto de você?</strong>
+  <p id="ask-d">Permita o acesso à localização e mostramos as lojas em ordem de distância.</p>
+  <div class="ask-btns">
+    <button type="button" id="ask-no">Agora não</button>
+    <button type="button" class="yes" id="ask-yes">Permitir localização</button>
+  </div>
+</div>
+
+<a class="wa-float" id="wafloat" href="{{WA_GERAL}}" target="_blank" rel="noopener" aria-label="Falar com a Mercadótica no WhatsApp" data-track="whatsapp_flutuante">{{I_WA}}</a>
+
+<script>
+(function(){
+  var PAGE=6, NEAR=12; /* km: dentro disso a pessoa está "na cidade" */
+  var CIDADES={{CITY_JSON}}, PREP={BA:'na Bahia',MG:'em Minas Gerais',PE:'em Pernambuco',SE:'em Sergipe',SP:'em São Paulo'};
+  var $=function(id){return document.getElementById(id);};
+  var list=$('list'), all=[].slice.call(list.children);
+  var ufSel=$('uf'), citySel=$('city'), q=$('q'), title=$('res-title'), count=$('count'),
+      more=$('more'), empty=$('empty'), clear=$('clear'), status=$('status'), locate=$('locate'),
+      frame=$('mapframe'), cap=$('mapcap'), ask=$('ask'), wafloat=$('wafloat');
+  var st={uf:'',city:'',q:'',near:false,shown:PAGE,order:all.slice()};
+  /* o mapa do Google é pesado: só carrega depois da página pronta ou no primeiro toque */
+  var mapOn=false, pending='';
+  function mapGo(){if(mapOn)return;mapOn=true;if(pending)frame.src=pending;}
+  ['pointerdown','keydown','scroll'].forEach(function(ev){window.addEventListener(ev,mapGo,{once:true,passive:true});});
+  window.addEventListener('load',function(){setTimeout(mapGo,3500);});
+  var norm=function(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();};
+
+  function match(li){
+    if(st.uf&&li.dataset.uf!==st.uf)return false;
+    if(st.city&&li.dataset.city!==st.city)return false;
+    if(st.q&&norm(li.dataset.search).indexOf(st.q)<0)return false;
+    return true;
+  }
+  function render(keepActive){
+    var res=st.order.filter(match);
+    all.forEach(function(li){li.hidden=true;});
+    res.forEach(function(li,i){list.appendChild(li);li.hidden=i>=st.shown;});
+    var vis=Math.min(st.shown,res.length), left=res.length-vis;
+    count.textContent=res.length?(res.length<=st.shown?(res.length===1?'1 loja':res.length+' lojas'):'Mostrando '+vis+' de '+res.length+' lojas'):'';
+    more.hidden=left<=0;
+    more.textContent='Mostrar mais '+Math.min(left,PAGE)+(Math.min(left,PAGE)===1?' loja':' lojas');
+    empty.hidden=res.length>0;
+    title.textContent=st.near?'Lojas perto de você':st.q?'Resultados para “'+q.value.trim()+'”':st.city?'Lojas em '+st.city:st.uf?'Lojas '+PREP[st.uf]:'Todas as lojas';
+    clear.hidden=!(st.uf||st.city||st.q||st.near);
+    if(!keepActive&&res[0])select(res[0],false);
+  }
+
+  function select(li,scroll){
+    all.forEach(function(s){s.classList.toggle('is-active',s===li);});
+    pending=li.dataset.embed; if(mapOn&&frame.getAttribute('src')!==pending)frame.src=pending;
+    frame.title='Mapa da loja '+li.dataset.name;
+    cap.textContent='No mapa: '+li.dataset.name+', '+li.dataset.city+'-'+li.dataset.uf+'.';
+    if(scroll)li.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+  all.forEach(function(li){
+    li.querySelector('.store-hit').addEventListener('click',function(){select(li,false);
+      if(history.replaceState)history.replaceState(null,'','#'+li.id);});
+  });
+
+  function fillCities(){
+    citySel.innerHTML='<option value="">'+(st.uf?'Todas as cidades':'Cidade')+'</option>';
+    (CIDADES[st.uf]||[]).forEach(function(c){var o=document.createElement('option');o.value=c[0];o.textContent=c[0]+' ('+c[1]+')';citySel.appendChild(o);});
+    citySel.disabled=!st.uf;
+  }
+  function resetNear(){
+    if(!st.near)return; st.near=false; st.order=all.slice();
+    all.forEach(function(li){var d=li.querySelector('.dist');d.hidden=true;});
+  }
+  ufSel.addEventListener('change',function(){resetNear();st.uf=ufSel.value;st.city='';st.shown=PAGE;fillCities();render();track('filtro_estado',st.uf);});
+  citySel.addEventListener('change',function(){resetNear();st.city=citySel.value;st.shown=PAGE;render();track('filtro_cidade',st.city);});
+  var tmr;
+  q.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(function(){st.q=norm(q.value);st.shown=PAGE;render();},160);});
+  q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();goResults();}});
+  more.addEventListener('click',function(){
+    var first=st.shown; st.shown+=PAGE; render(true);
+    var nxt=st.order.filter(match)[first]; if(nxt){var a=nxt.querySelector('.store-hit');a.focus({preventScroll:true});}
+  });
+  clear.addEventListener('click',function(){
+    resetNear();st.uf=st.city=st.q='';ufSel.value='';q.value='';fillCities();st.shown=PAGE;status.hidden=true;render();
+  });
+  function goResults(){$('lojas').scrollIntoView({behavior:'smooth',block:'start'});}
+
+  /* índice de cidades */
+  [].forEach.call(document.querySelectorAll('[data-go-city]'),function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); resetNear();
+      st.uf=a.dataset.uf; ufSel.value=st.uf; fillCities();
+      st.city=a.dataset.goCity; citySel.value=st.city; st.q='';q.value=''; st.shown=PAGE;
+      render(); goResults();
+    });
+  });
+
+  /* "Como chegar": um menu aberto por vez */
+  var gos=[].slice.call(document.querySelectorAll('.go'));
+  gos.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)gos.forEach(function(o){if(o!==d)o.open=false;});});});
+  document.addEventListener('click',function(e){gos.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')gos.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus();}});});
+
+  /* mapa no celular */
+  var mapcol=$('mapcol'), tg=$('maptoggle');
+  tg.addEventListener('click',function(){var o=mapcol.classList.toggle('open');tg.setAttribute('aria-expanded',o);tg.lastChild.textContent=o?'Esconder mapa':'Ver no mapa';});
+
+  /* localização */
+  function km(a,b,c,d){var R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r;
+    var h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h));}
+  function fmt(d){return d<10?d.toFixed(1).replace('.',','):Math.round(d).toLocaleString('pt-BR');}
+  function say(msg,warn){status.hidden=false;status.textContent=msg;status.classList.toggle('warn',!!warn);}
+  function busy(on){locate.setAttribute('aria-busy',on?'true':'false');locate.querySelector('span').textContent=on?'Buscando sua localização…':'Usar minha localização';}
+
+  function onPos(p,silent){
+    var la=p.coords.latitude, lo=p.coords.longitude;
+    all.forEach(function(li){li._d=km(la,lo,+li.dataset.lat,+li.dataset.lng);});
+    st.order=all.slice().sort(function(a,b){return a._d-b._d||(+a.dataset.idx)-(+b.dataset.idx);});
+    st.near=true;st.uf=st.city=st.q='';ufSel.value='';q.value='';fillCities();st.shown=PAGE;
+    all.forEach(function(li){
+      var tag=li.querySelector('.dist'), exact=li.dataset.exact==='1', inCity=!exact&&li._d<NEAR;
+      tag.hidden=false; tag.classList.toggle('here',inCity||li._d<1);
+      tag.textContent=inCity?'Na sua cidade':li._d<1?'Pertinho':(exact?'':'≈ ')+fmt(li._d)+' km';
+    });
+    render();
+    var near=st.order[0], n=all.filter(function(li){return li.dataset.city===near.dataset.city&&li.dataset.uf===near.dataset.uf;}).length;
+    if(near._d<NEAR&&n>1) say('Você está em '+near.dataset.city+'. Tem '+n+' lojas na sua cidade.');
+    else if(near._d<NEAR) say('Você está em '+near.dataset.city+'. A loja fica a poucos minutos.');
+    else say('A loja mais perto fica em '+near.dataset.city+'-'+near.dataset.uf+', a cerca de '+fmt(near._d)+' km.');
+    busy(false); if(!silent)goResults(); track('usar_localizacao');
+  }
+  function onErr(e){
+    busy(false);
+    if(e&&e.code===1) say('A localização está bloqueada neste navegador. Escolha o estado e a cidade logo abaixo.',true);
+    else say('Não conseguimos sua localização agora. Escolha o estado e a cidade logo abaixo.',true);
+  }
+  function getPos(silent){
+    if(!navigator.geolocation){say('Seu navegador não permite localização. Escolha o estado e a cidade.',true);return;}
+    busy(true);
+    navigator.geolocation.getCurrentPosition(function(p){onPos(p,silent);},onErr,{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
+  }
+  locate.addEventListener('click',function(){hideAsk();getPos(false);});
+  [].forEach.call(document.querySelectorAll('[data-locate]'),function(a){a.addEventListener('click',function(ev){ev.preventDefault();hideAsk();getPos(false);});});
+
+  /* convite para permitir a localização */
+  function dismissed(){try{return sessionStorage.getItem('mt_ask')==='1';}catch(e){return false;}}
+  function showAsk(){if(dismissed())return;ask.hidden=false;wafloat.hidden=true;}
+  function hideAsk(){ask.hidden=true;wafloat.hidden=false;try{sessionStorage.setItem('mt_ask','1');}catch(e){}}
+  $('ask-yes').addEventListener('click',function(){hideAsk();getPos(false);});
+  $('ask-no').addEventListener('click',function(){hideAsk();track('localizacao_agora_nao');});
+
+  /* link direto para uma loja: #mt02 */
+  var h=location.hash.slice(1), target=h&&document.getElementById(h);
+  if(target&&target.classList.contains('store')){
+    st.uf=target.dataset.uf;ufSel.value=st.uf;fillCities();st.city=target.dataset.city;citySel.value=st.city;
+    render(true);select(target,true);
+  } else {
+    render();
+    if(navigator.permissions&&navigator.permissions.query){
+      navigator.permissions.query({name:'geolocation'}).then(function(p){
+        if(p.state==='granted')getPos(true);
+        else if(p.state==='prompt')setTimeout(showAsk,1200);
+      }).catch(function(){setTimeout(showAsk,1200);});
+    } else setTimeout(showAsk,1200);
+  }
+
+  /* eventos para GTM / Google Ads */
+  function track(ev,v){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'nossas_lojas_'+ev,valor:v||''});}
+  [].forEach.call(document.querySelectorAll('[data-track]'),function(a){
+    a.addEventListener('click',function(){var li=a.closest('.store');track(a.dataset.track,li?li.id:'');});
+  });
+})();
+</script>
+{{MT_HEADER_JS}}
+</body>
+</html>

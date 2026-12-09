@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Padrão Mercadótica: cabeçalho e rodapé de TODOS os sites
+   (site principal, lojas, franquia, blog). Mesmo arquivo em todos os projetos.
+   Fonte: DM Sans  |  Azul #2e3192  |  Amarelo #fff200
+   ========================================================================== */
+
+.mt-header,
+.mt-footer {
+  --mt-navy: #2e3192;
+  --mt-yellow: #fff200;
+  --mt-ink: #374151;
+  --mt-line: #e6e8f0;
+  font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+.mt-header *,
+.mt-footer * { box-sizing: border-box; }
+
+/* ------------------------------ Cabeçalho ------------------------------ */
+.mt-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  border-bottom: 1px solid var(--mt-line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.mt-bar {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.mt-logo { display: flex; align-items: center; flex-shrink: 0; }
+.mt-logo img { height: 40px; width: auto; display: block; }
+.mt-nav { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+.mt-nav a {
+  position: relative;
+  font-size: 12.8px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--mt-ink);
+  text-decoration: none;
+  padding: 6px 0;
+  transition: color .2s;
+  white-space: nowrap;
+}
+.mt-nav a:hover,
+.mt-nav a[aria-current='page'] { color: var(--mt-navy); }
+.mt-nav a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--mt-navy);
+}
+.mt-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--mt-yellow);
+  color: #1b1b1b;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .2s, box-shadow .2s;
+}
+.mt-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(46, 49, 146, .18); }
+.mt-cta svg, .mt-menu svg { width: 16px; height: 16px; flex: none; }
+.mt-burger {
+  display: none;
+  margin-left: auto;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: var(--mt-navy);
+  cursor: pointer;
+}
+.mt-burger svg { width: 26px; height: 26px; display: block; }
+.mt-menu { display: none; }
+
+@media (max-width: 900px) {
+  .mt-nav, .mt-cta { display: none; }
+  .mt-burger { display: flex; }
+  .mt-logo img { height: 34px; }
+  .mt-header[data-open] .mt-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 20px 16px;
+    border-top: 1px solid #eef0f6;
+    background: #fff;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+  .mt-menu a {
+    padding: 13px 4px;
+    font-weight: 600;
+    color: #1f2937;
+    text-decoration: none;
+    border-bottom: 1px solid #f1f2f7;
+  }
+  .mt-menu a[aria-current='page'] { color: var(--mt-navy); font-weight: 700; }
+  .mt-menu .mt-menu-cta {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--mt-yellow);
+    color: #1b1b1b;
+    font-weight: 700;
+  }
+}
+
+/* ------------------------------- Rodapé ------------------------------- */
+.mt-footer {
+  background: var(--mt-navy);
+  color: #d7d9f5;
+  padding: 56px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+  width: 100%;
+}
+.mt-footer-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 36px;
+}
+.mt-footer p { margin: 0; }
+.mt-brand { color: #fff; font-size: 22.4px; font-weight: 800; letter-spacing: .5px; }
+.mt-since {
+  display: block;
+  margin: 4px 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--mt-yellow);
+}
+.mt-tagline { line-height: 1.6; color: #d7d9f5; }
+.mt-footer h3 {
+  margin: 0 0 16px;
+  color: var(--mt-yellow);
+  font-size: 14.4px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+.mt-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+.mt-footer li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d7d9f5;
+  text-decoration: none;
+  transition: color .2s;
+}
+.mt-footer li a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.mt-footer li svg { width: 16px; height: 16px; flex: none; }
+.mt-email a { overflow-wrap: break-word; }
+.mt-legal {
+  max-width: 1180px;
+  margin: 44px auto 0;
+  padding: 18px 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, .18);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 13px;
+  color: #aeb2e6;
+}
+.mt-legal a { color: #aeb2e6; text-decoration: none; }
+.mt-legal a:hover { color: #fff; text-decoration: underline; }
+.mt-legal nav { display: flex; gap: 18px; }
+
+.mt-header :focus-visible,
+.mt-footer :focus-visible { outline: 3px solid var(--mt-yellow); outline-offset: 2px; border-radius: 6px; }
+.mt-header :focus-visible { outline-color: var(--mt-navy); }

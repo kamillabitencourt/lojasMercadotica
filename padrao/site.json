@@ -1,0 +1,31 @@
+{
+  "legalName": "Mercadótica Comércio de Óculos Ltda.",
+  "cnpj": "04.781.796/0001-18",
+  "phone": { "label": "(77) 3429-6068", "tel": "+557734296068" },
+  "whatsapp": { "label": "(77) 9972-4665", "number": "557799724665" },
+  "email": "contato@oticasmercadotica.com.br",
+  "logo": "/mercadotica-logo.png",
+  "privacy": "https://www.mercadotica.com/politica-de-privacidade",
+  "terms": "https://www.mercadotica.com/termos-de-uso",
+  "nav": [
+    { "key": "loja", "label": "Loja online", "href": "https://www.mercadotica.com/" },
+    { "key": "lojas", "label": "Nossas lojas", "href": "https://lojas.mercadotica.com/" },
+    { "key": "laboratorio", "label": "Laboratório", "href": "https://www.mercadotica.com/laboratorio" },
+    { "key": "franquia", "label": "Seja um franqueado", "href": "https://franquia.mercadotica.com/" },
+    { "key": "blog", "label": "Blog", "href": "https://blog.mercadotica.com/" }
+  ],
+  "cta": { "label": "Encontrar loja", "href": "https://lojas.mercadotica.com/" },
+  "footerLinks": [
+    { "label": "Encontre uma loja", "href": "https://lojas.mercadotica.com/" },
+    { "label": "Loja online", "href": "https://www.mercadotica.com/" },
+    { "label": "Seja um franqueado", "href": "https://franquia.mercadotica.com/" },
+    { "label": "Laboratório", "href": "https://www.mercadotica.com/laboratorio" },
+    { "label": "Blog", "href": "https://blog.mercadotica.com/" }
+  ],
+  "social": [
+    { "label": "Instagram", "href": "https://www.instagram.com/mercadotica/" },
+    { "label": "Facebook", "href": "https://www.facebook.com/mercadotica" },
+    { "label": "YouTube", "href": "https://www.youtube.com/@oticasmercadotica6511" },
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/company/mercadotica" }
+  ]
+}

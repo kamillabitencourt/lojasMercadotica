@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Buscadores, anúncios e assistentes de IA: acesso liberado
+User-agent: Googlebot
+User-agent: AdsBot-Google
+User-agent: Bingbot
+User-agent: facebookexternalhit
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://lojas.mercadotica.com/sitemap.xml
